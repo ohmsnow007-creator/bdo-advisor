@@ -18,7 +18,12 @@ const spots = get(`${API}/getGrindSpots?lang=us`);
 const collective = get(`${API}/collective/all`);
 const tracker = get(`${API}/getGrindTracker?lang=us&region=${REGION}`);
 
-const slimSpots = Object.fromEntries(
+// Never overwrite a good snapshot with an empty or reshaped response.
+if (Object.keys(spots).length === 0 || !Array.isArray(collective.data) || Object.keys(tracker.drops ?? {}).length === 0) {
+  throw new Error("Garmoth returned empty or unexpected data; keeping the existing snapshot.");
+}
+
+const slimSpots =Object.fromEntries(
   Object.entries(spots).map(([k, s]) => [
     k,
     { id: s.id, name: s.name, ap: s.ap, dp: s.dp, zone: s.zone, players: s.players, specials: s.specials, img: s.img },
