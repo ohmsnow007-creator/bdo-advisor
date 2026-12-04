@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #c8a84b;
+  --color-bdo-dark: #0f1117;
+  --color-bdo-panel: #1a1d27;
+}
+
+body {
+  background: var(--color-bdo-dark);
+  color: #f1f5f9;
+  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+}
