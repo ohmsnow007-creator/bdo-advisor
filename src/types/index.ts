@@ -37,7 +37,7 @@ export interface PricedItem {
   price: number;
 }
 
-export type GearTier = "quest" | "naru" | "tuvala" | "narchillan" | "boss" | "fallen-god";
+export type GearTier = "quest" | "tuvala" | "pen-tuvala" | "boss" | "blackstar" | "edania";
 
 export interface PriorityAction {
   type: "grind" | "boss" | "gear";
